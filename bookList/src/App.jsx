@@ -2,39 +2,39 @@ function App() {
 
   return (
     <>
-     <div id="wrapper">
+     <div className="wrapper">
 	    <header>
-	    	<div id="page-banner">
-	    		<h1 class="title"> Book Collections</h1>
+	    	<div className="page-banner">
+	    		<h1 className="title"> Book Collections</h1>
           <p>Books</p>
-          <form id="search-books">
+          <form className ="search-books">
             <input type="text" name = "search" placeholder="Search books..." />
           </form>
 	    	</div>
 	    </header>
-	    <div id="book-list">
-	    	<h2 class="title">Books to Read</h2>
+	    <div className ="book-list">
+	    	<h2 className ="title">Books to Read</h2>
 	    	<ul>
 	    		<li>
-	    			<span class="name">Name of the Wind</span>
-	    			<span class="delete">delete</span>
+	    			<span className="name">Name of the Wind</span>
+	    			<span className="delete">delete</span>
 	    		</li>
 	    		<li>
-	    			<span class="name">The Wise Man's Fear</span>
-	    			<span class="delete">delete</span>
+	    			<span className="name">The Wise Man's Fear</span>
+	    			<span className="delete">delete</span>
 	    		</li>
 	    		<li>
-	    			<span class="name">Kafka on the Shore</span>
-	    			<span class="delete">delete</span>
+	    			<span className="name">Kafka on the Shore</span>
+	    			<span className="delete">delete</span>
 	    		</li>
 	    		<li>
-	    			<span class="name">The Master and the Margarita</span>
-	    			<span class="delete">delete</span>
+	    			<span className="name">The Master and the Margarita</span>
+	    			<span className="delete">delete</span>
 	    		</li>
 	    	</ul>
 	    </div>
-	    <form id="add-book">
-		<input id="book-name" type="text" placeholder="Add a book..." />
+	    <form className = "add-book">
+		<input className="book-name" type="text" placeholder="Add a book..." />
 	    	<button>Add</button>
 	    </form>
 
