@@ -1,38 +1,39 @@
+import styles from "./booklist.module.css"
 const BookList = () => {
     return (
-        <div id="wrapper">
+        <div className= {styles.wrapper}>
 	    <header>
-	    	<div id="page-banner">
-	    		<h1 class="title"> Book Collections</h1>
+	    	<div className={styles.pageBanner}>
+	    		<h1 className={styles.title}> Book Collections</h1>
           <p>Books</p>
-          <form id="search-books">
+          <form className="searchBooks">
             <input type="text" name = "search" placeholder="Search books..." />
           </form>
 	    	</div>
 	    </header>
-	    <div id="book-list">
-	    	<h2 class="title">Books to Read</h2>
+	    <div className={styles.bookList}>
+	    	<h2 className="title">Books to Read</h2>
 	    	<ul>
 	    		<li>
-	    			<span class="name">Name of the Wind</span>
-	    			<span class="delete">delete</span>
+	    			<span className={styles.name}>Name of the Wind</span>
+	    			<span className={styles.delete}>delete</span>
 	    		</li>
 	    		<li>
-	    			<span class="name">The Wise Man's Fear</span>
-	    			<span class="delete">delete</span>
+	    			<span className={styles.name}>The Wise Man's Fear</span>
+	    			<span className={styles.delete}>delete</span>
 	    		</li>
 	    		<li>
-	    			<span class="name">Kafka on the Shore</span>
-	    			<span class="delete">delete</span>
+	    			<span className= {styles.name}>Kafka on the Shore</span>
+	    			<span className= {styles.delete}>delete</span>
 	    		</li>
 	    		<li>
-	    			<span class="name">The Master and the Margarita</span>
-	    			<span class="delete">delete</span>
+	    			<span className= {styles.name}>The Master and the Margarita</span>
+	    			<span className= {styles.delete}>delete</span>
 	    		</li>
 	    	</ul>
 	    </div>
-	    <form id="add-book">
-		<input id="book-name" type="text" placeholder="Add a book..." />
+	    <form className= {styles.addBook}>
+		<input className= {styles.bookName} type="text" placeholder="Add a book..." />
 	    	<button>Add</button>
 	    </form>
 
