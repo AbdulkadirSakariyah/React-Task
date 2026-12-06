@@ -48,7 +48,22 @@ function App() {
       setFirstNumber(String(result))
       setSymbol('')
       setSecondNumber('')
-  } 
+  }
+  function handleDelete() {
+    if (secondNumber) {
+      setSecondNumber(prev => prev.slice(0, -1))
+    } else if (symbol) {
+      setSymbol('')
+    } else if (firstNumber) {
+      setFirstNumber(prev => prev.slice(0, -1))
+    }
+  }
+
+  function handleClear() {
+    setFirstNumber('')
+    setSymbol('')
+    setSecondNumber('')
+  }
   return (
     <>
   <main>
@@ -61,8 +76,8 @@ function App() {
         <div className ="second-number">{secondNumber}</div>
     </div>
 
-    <div className ="delete">DEL</div>
-    <div className ="clear">AC</div>
+    <div className ="delete" onClick={handleDelete}>DEL</div>
+    <div className ="clear" onClick={handleClear}>AC</div>
     <div className ="operand" onClick={() => handleNumberClick('7')}>7</div>
     <div className ="operand" onClick={() => handleNumberClick('8')}>8</div>
     <div className ="operand" onClick={() => handleNumberClick('9')}>9</div>
