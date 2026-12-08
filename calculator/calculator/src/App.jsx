@@ -13,6 +13,7 @@ function App() {
       setSecondNumber(prev => prev + value)
     }
   }
+  
   function handleSymbolClick(value) {
     if(firstNumber) {
       setSymbol(value)

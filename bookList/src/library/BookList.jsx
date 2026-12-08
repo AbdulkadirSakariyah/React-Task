@@ -1,5 +1,26 @@
 import styles from "./booklist.module.css"
+import mockData from "./mockData"
+import { useState, useEffect } from "react"
+
+
 const BookList = () => {
+
+	const [books, setBooks] = useState([]);
+
+	console.log(books);
+
+	useEffect(() => {
+		const fetchBooks = async () => {
+			try {
+				const response = await mockData();
+				setBooks(response.books);
+			}catch (error) {
+				console.log("Error fetching books:", error);
+			}
+		}
+		fetchBooks();
+	}, []);
+
     return (
         <div className= {styles.wrapper}>
 	    <header>
@@ -14,22 +35,10 @@ const BookList = () => {
 	    <div className={styles.bookList}>
 	    	<h2 className="title">Books to Read</h2>
 	    	<ul>
-	    		<li>
+	    		{/* <li>
 	    			<span className={styles.name}>Name of the Wind</span>
 	    			<span className={styles.delete}>delete</span>
-	    		</li>
-	    		<li>
-	    			<span className={styles.name}>The Wise Man's Fear</span>
-	    			<span className={styles.delete}>delete</span>
-	    		</li>
-	    		<li>
-	    			<span className= {styles.name}>Kafka on the Shore</span>
-	    			<span className= {styles.delete}>delete</span>
-	    		</li>
-	    		<li>
-	    			<span className= {styles.name}>The Master and the Margarita</span>
-	    			<span className= {styles.delete}>delete</span>
-	    		</li>
+	    		</li> */}
 	    	</ul>
 	    </div>
 	    <form className= {styles.addBook}>
