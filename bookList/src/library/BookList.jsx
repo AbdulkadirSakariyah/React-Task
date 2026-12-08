@@ -35,10 +35,6 @@ const BookList = () => {
 	    <div className={styles.bookList}>
 	    	<h2 className={styles.title}>Books to Read</h2>
 	    	<ul>
-	    		{/* <li>
-	    			<span className={styles.name}>Name of the Wind</span>
-	    			<span className={styles.delete}>delete</span>
-	    		</li> */}
 				{
 				  books.map((book) => (
 					<li>
@@ -50,7 +46,7 @@ const BookList = () => {
 	    	</ul>
 	    </div>
 	    <form className= {styles.addBook}>
-		<input className= {styles.bookName} type="text" placeholder="Add a book..." />
+		<input className= {styles.bookName} type = "text" placeholder = "Add a book..." />
 	    	<button>Add</button>
 	    </form>
 
