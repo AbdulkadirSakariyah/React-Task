@@ -33,12 +33,20 @@ const BookList = () => {
 	    	</div>
 	    </header>
 	    <div className={styles.bookList}>
-	    	<h2 className="title">Books to Read</h2>
+	    	<h2 className={styles.title}>Books to Read</h2>
 	    	<ul>
 	    		{/* <li>
 	    			<span className={styles.name}>Name of the Wind</span>
 	    			<span className={styles.delete}>delete</span>
 	    		</li> */}
+				{
+				  books.map((book) => (
+					<li>
+						<span className={styles.name}>{book}</span>
+						<span className={styles.delete}>delete</span>
+					</li>
+				  ))
+				}
 	    	</ul>
 	    </div>
 	    <form className= {styles.addBook}>
