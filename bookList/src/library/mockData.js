@@ -3,10 +3,10 @@ function mockData() {
     return new Promise((resolve) => {
         resolve({
             books: [
-                "Name of the Wind",
-                "The Wise Man's Fear",
-                "Kafka on the Shore",
-                "The Master and the Margarita"
+                {id : 1, title: "Name of the Wind"},
+                {id : 2, title: "The Wise Man's Fear"},
+                {id : 3, title: "Kafka on the Shore"},
+                {id : 4, title: "The Master and the Margarita"}
             ]
         })
     })

@@ -6,8 +6,7 @@ import { useState, useEffect } from "react"
 const BookList = () => {
 
 	const [books, setBooks] = useState([]);
-
-	console.log(books);
+	const [value, setValue] = useState("");
 
 	useEffect(() => {
 		const fetchBooks = async () => {
@@ -21,7 +20,22 @@ const BookList = () => {
 		fetchBooks();
 	}, []);
 
-    return (
+	const deleteBook = (id) => {
+		const filteredBooks = books.filter((book) => ((book.id !== id)));
+		setBooks(filteredBooks);
+	}
+
+	const addBook = (value) => {
+		const newBook = {
+			id: books.length + 1,
+			title: value
+		};
+		setBooks([...books, newBook]);
+		setValue("");
+		console.log(books)
+		event.preventDefault();
+	}
+		return (
         <div className= {styles.wrapper}>
 	    <header>
 	    	<div className={styles.pageBanner}>
@@ -36,17 +50,17 @@ const BookList = () => {
 	    	<h2 className={styles.title}>Books to Read</h2>
 	    	<ul>
 				{
-				  books.map((book) => (
-					<li>
-						<span className={styles.name}>{book}</span>
-						<span className={styles.delete}>delete</span>
+				  books.map(({id, title}) => (
+					<li key = {id}>
+						<span className={styles.name}>{title}</span>
+						<span onClick = {()=> deleteBook(id)} className={styles.delete}>delete</span>
 					</li>
 				  ))
 				}
 	    	</ul>
 	    </div>
-	    <form className= {styles.addBook}>
-		<input className= {styles.bookName} type = "text" placeholder = "Add a book..." />
+	    <form onSubmit={() => addBook(value)} className= {styles.addBook}>
+		<input onChange = {(e) => setValue(e.target.value)} className= {styles.bookName} type = "text" placeholder = "Add a book..." />
 	    	<button>Add</button>
 	    </form>
 
