@@ -35,6 +35,13 @@ const BookList = () => {
 		console.log(books)
 		event.preventDefault();
 	}
+	const handleSearch = (event) => {
+		const searchTerm = event.target.value.toLowerCase();
+		const filteredBooks = books.filter((book) =>
+			book.title.toLowerCase().includes(searchTerm)
+		);
+		setBooks(filteredBooks);
+	}
 		return (
         <div className= {styles.wrapper}>
 	    <header>
@@ -42,7 +49,7 @@ const BookList = () => {
 	    		<h1 className={styles.title}> Book Collections</h1>
           <p>Books</p>
           <form className="searchBooks">
-            <input type="text" name = "search" placeholder="Search books..." />
+            <input type="text" name = "search" placeholder="Search books..." onChange={handleSearch} />
           </form>
 	    	</div>
 	    </header>
