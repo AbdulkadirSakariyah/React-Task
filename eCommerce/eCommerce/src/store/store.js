@@ -1,7 +1,12 @@
 import {configureStore} from '@reduxjs/toolkit';
 
-const store = configureStore({
-    reducer: {},
-});
+import {dummyDataApi} from '../apis/dummyDataApi';
 
-export default store;    
+const store = configureStore({
+    reducer: {
+        [dummyDataApi.reducerPath]: dummyDataApi.reducer
+    },
+    middleware: (getDefaultMiddleware) =>
+        getDefaultMiddleware().concat(dummyDataApi.middleware)
+});
+export default store;
