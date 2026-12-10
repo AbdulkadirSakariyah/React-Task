@@ -1,11 +1,22 @@
 import {useGetAllProductsQuery} from '../apis/dummyDataApi'
-
+import React from 'react'
+import styles from './products.module.css'
 const Products = () => {
-    const response = useGetAllProductsQuery();
-    console.log(response);
+    const {data} = useGetAllProductsQuery();
+    console.log(data);
 
   return (
-    <div>Products</div>
+    <div> 
+        {
+            data?.products?.map((product) => (
+                <div className={styles.products}>
+                    <img src = {product.images[0]} alt = "" />
+                    <h5>{product.description}</h5>
+                    <p>{product.price}</p>
+                </div>
+            ))
+        }
+    </div>
   )
 }
 
