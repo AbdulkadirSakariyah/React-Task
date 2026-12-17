@@ -1,10 +1,11 @@
-import Products from "./components/Products"
+import {router} from "./routes/router"
+import { RouterProvider } from "react-router"
 
 function App() {
 
   return (
     <>
-     < Products/>
+     <RouterProvider router={router}/>
     </>
   )
 }

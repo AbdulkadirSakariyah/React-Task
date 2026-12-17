@@ -1,4 +1,3 @@
-
 body {
     margin: 0;
     padding: 0;
@@ -10,7 +9,7 @@ body {
     min-height: 100vh;
 }
 
-.login-container {
+.loginContainer {
     background: white;
     padding: 35px;
     width: 350px;
@@ -18,25 +17,24 @@ body {
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
 }
 
-.login-container h2 {
+.loginContainer h2 {
     text-align: center;
     color: #333;
     margin-bottom: 25px;
 }
 
-.login-container .form-group {
+.formGroup {
     margin-bottom: 20px;
 }
 
-
-.login-container label {
+.loginContainer label {
     display: block;
     margin-bottom: 8px;
     color: #444;
     font-weight: bold;
 }
 
-.login-container input {
+.loginContainer input {
     width: 100%;
     padding: 12px;
     border: 1px solid #ccc;
@@ -47,12 +45,11 @@ body {
     transition: border-color 0.3s;
 }
 
-
-.login-container input:focus {
+.loginContainer input:focus {
     border-color: #007bff;
 }
 
-.login-container button {
+.loginContainer button {
     width: 100%;
     padding: 12px;
     background: #007bff;
@@ -65,7 +62,6 @@ body {
     transition: background 0.3s;
 }
 
-.login-container button:hover {
+.loginContainer button:hover {
     background: #0056b3;
 }
-
