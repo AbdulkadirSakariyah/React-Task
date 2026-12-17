@@ -1,8 +1,10 @@
-
+import Login from "./auth/login"
+import Signup from "./auth/signup"
 function App() {
   return (
     <>
-      <login />
+      <Login />
+      <Signup />
     </>
   )
 }
