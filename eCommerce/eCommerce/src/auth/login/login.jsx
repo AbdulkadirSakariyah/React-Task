@@ -1,5 +1,5 @@
 import Styles from './login.module.css';
-
+import { Link } from 'react-router';
 
 const Login = () => {
     return (
@@ -14,8 +14,8 @@ const Login = () => {
                     <label htmlFor="password">Password:</label>
                     <input type="password" id="password" name="password" required />
                 </div>
-                <button type="submit">Login</button>
-                <p>Don't have an account? Signup</p>
+                <button type="submit">Login</button>                
+                <Link to="/signup">Click here to register</Link>
             </form>
         </div>
     );

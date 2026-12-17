@@ -1,5 +1,5 @@
 import Styles from './login.module.css';
-const Signup = () => {
+const SignUp = () => {
   return (
     <div>
         <h2>Signup</h2>
@@ -22,4 +22,4 @@ const Signup = () => {
   );
 }
 
-export default Signup;
+export default SignUp;
