@@ -1,6 +1,7 @@
 import {createBrowserRouter} from "react-router"
 import SignUp from "../auth/signup/SignUp.jsx"
 import Login from "../auth/login/Login.jsx"
+import Products from "../products/Products.jsx"
 
 export const router = createBrowserRouter([
     {
@@ -14,5 +15,9 @@ export const router = createBrowserRouter([
     {
         path : "/login",
         element : <Login />
+    },
+    {
+        path : "/products",
+        element : <Products />
     }
 ])

@@ -9,6 +9,13 @@ export const dummyDataApi = createApi({
         getAllProducts: builder.query({
             query: () => '/products'
         }),
+        login: builder.mutation({
+            query: (body) => ({
+                url: '/auth/login',
+                method: 'POST',
+                body : body
+            })
+        }),
         // getSingleProduct: builder.query({
         //     query: (id) => `/products/${id}`
         // })    

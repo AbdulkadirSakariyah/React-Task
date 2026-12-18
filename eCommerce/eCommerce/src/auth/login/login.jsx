@@ -1,16 +1,38 @@
-import { useState } from 'react';
+import { useState, useNavigate} from 'react';
 import Styles from './login.module.css';
 import { Link } from 'react-router';
+import { useLoginMutation } from '../../apis/dummyDataApi';
 
 const Login = () => {
     const userDetails = {
-        userName : "",
+        username : "",
         password : ""
     }
 
-    const [formData, setFormData] = useState();
-    const handleChange = (e) => {
+    const [login, {isLoading, isError}] = useLoginMutation();
+    const navigate = useNavigate();
+    const [formData, setFormData] = useState(userDetails);
+    const handleChange = (event) => {
+        const {name, value} = event.target;
 
+        setFormData((prevData) => ({
+            ...prevData,
+            [name]: value
+        }));
+    }
+    console.log(formData)
+
+    const handleSubmit = async(event) => {
+        event.preventDefault();
+
+        try {
+            const response = await login(formData).unwrap();
+            console.log(response);
+            navigate('/products');
+
+        }catch (error) {
+            console.error(error);
+        }
     }
     return (
         <div className={Styles.loginContainer}>
@@ -34,7 +56,9 @@ const Login = () => {
                     required 
                     />
                 </div>
-                <button type="submit">Login</button>                
+                <button type="submit" onClick={handleSubmit}>
+                    Login
+                </button>
                 <Link to="/signup">Click here to register</Link>
             </form>
         </div>
